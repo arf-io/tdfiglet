@@ -20,7 +20,7 @@ endif
 default: $(SRC)
 	$(CC) $(CFLAGS) $(LDFLAGS) $(SRC) -o $(PROG)
 
-.PHONY: debug clean install
+.PHONY: debug clean install test
 
 install:
 	test -d $(PREFIX)/bin || mkdir -p $(PREFIX)/bin
@@ -36,3 +36,6 @@ debug: $(SRC)
 clean:
 	rm -rf $(PROG) $(PROG).dSYM
 
+# Render sample strings with bundled fonts and compare with tests/golden/.
+test: default
+	sh tests/golden.sh ./$(PROG)

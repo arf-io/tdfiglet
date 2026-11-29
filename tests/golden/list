@@ -1,0 +1,31 @@
+file: unused-fonts/tdfonts-2.tdf
+sub-fonts: 29
+   0  Outline       outline  spacing  2  94/94 glyphs
+   1  BigOutline    outline  spacing  2  94/94 glyphs
+   2  ThickOutline  block    spacing  2  94/94 glyphs
+   3  Medium        block    spacing  2  94/94 glyphs
+   4  BoldMedium    block    spacing  2  94/94 glyphs
+   5  Rounded       block    spacing  2  94/94 glyphs
+   6  SmallRounded  block    spacing  2  94/94 glyphs
+   7  ColorRounded  color    spacing  2  94/94 glyphs
+   8  Raster        block    spacing  2  94/94 glyphs
+   9  Shadow        block    spacing  2  94/94 glyphs
+  10  Medieval      block    spacing  2  94/94 glyphs
+  11  JsfThin       block    spacing  0  94/94 glyphs
+  12  JsfRaster     block    spacing  2  94/94 glyphs
+  13  JsfWide       block    spacing  0  94/94 glyphs
+  14  JsfThick      block    spacing  0  94/94 glyphs
+  15  Fade-1        block    spacing  2  94/94 glyphs
+  16  Fade-2        block    spacing  2  94/94 glyphs
+  17  Weird         color    spacing  2  80/94 glyphs
+  18  SmAtlantis    color    spacing  2  94/94 glyphs
+  19  Metal         color    spacing  2  94/94 glyphs
+  20  Atlantis      color    spacing  2  94/94 glyphs
+  21  Steel         color    spacing  2  94/94 glyphs
+  22  BlOOdY        color    spacing  2  54/94 glyphs
+  23  THe_eDGe      color    spacing  2  54/94 glyphs
+  24  TeXT_TaGiNG   color    spacing  1  93/94 glyphs
+  25  KEYS          color    spacing  1  94/94 glyphs
+  26  Letters       color    spacing  1  93/94 glyphs
+  27  Roman         block    spacing  2  93/94 glyphs
+  28  eLiTe         block    spacing  2  53/94 glyphs
