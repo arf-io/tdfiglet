@@ -92,19 +92,22 @@ jobs:
         include:
           - name: linux-x86_64
             os: ubuntu-24.04
-            make_args: ""
           - name: macos-universal
             os: macos-latest
-            # One binary for Apple silicon and Intel Macs.
-            make_args: 'CC="clang -arch arm64 -arch x86_64" PKGARCH=universal'
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
-      - name: Build the package
-        run: eval make package ${{ matrix.make_args }}
+      - name: Build the package (Linux)
+        if: runner.os == 'Linux'
+        run: make package
+
+      # One binary for Apple silicon and Intel Macs.
+      - name: Build the package (macOS)
+        if: runner.os == 'macOS'
+        run: make package CC="clang -arch arm64 -arch x86_64" PKGARCH=universal
 
       - name: Check the package
         env:
