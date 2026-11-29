@@ -107,7 +107,7 @@ jobs:
       # One binary for Apple silicon and Intel Macs.
       - name: Build the package (macOS)
         if: runner.os == 'macOS'
-        run: make package CC="clang -arch arm64 -arch x86_64" PKGARCH=universal
+        run: make package CC="clang -arch arm64 -arch x86_64" PKGOS=macos PKGARCH=universal
 
       - name: Check the package
         env:
