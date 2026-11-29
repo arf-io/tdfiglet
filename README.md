@@ -1,5 +1,7 @@
 # tdfiglet
 
+[![ci](https://github.com/arf-io/tdfiglet/actions/workflows/ci.yml/badge.svg)](https://github.com/arf-io/tdfiglet/actions/workflows/ci.yml)
+
 Because your figlet ascii sucks.
 
 ![screenshot](https://git.trollforge.org/tdfiglet/plain/screenshot.png)
@@ -91,3 +93,15 @@ font's coverage before you commit to it.
   format: Unicode, truecolour and alpha, embedded metadata and per-glyph
   provenance, kerning and stacking order, animation, and raster/video output.
   Design only; nothing in it is implemented.
+
+## Tests
+
+`make test` renders sample strings with bundled fonts (a colour font in ANSI, mIRC and ASCII output, a block and an outline sub-font, the sub-font list, descenders) and compares the bytes with the files in `tests/golden/`.
+
+## Releases
+
+Each push to `master` reads the version from `VERSION`, which continues upstream's numbering (the last upstream tag is 0.5) with an `-arf.N` suffix for this fork. If the tag `v<version>` does not exist yet, the release workflow runs the tests, builds binary archives for Linux and macOS with the fonts, tags the commit and publishes a release with a source archive and SHA-256 files; raise `VERSION` to cut the next one.
+
+## License
+
+This is a fork of [tat3r/tdfiglet](https://github.com/tat3r/tdfiglet) and keeps upstream's licence: the Trollforge copyright notice and conditions at the top of `tdfiglet.c`. Binary archives carry that notice as `COPYRIGHT-NOTICE`.
