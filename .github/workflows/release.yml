@@ -9,7 +9,7 @@ name: release
 
 on:
   push:
-    branches: [master]
+    branches: [main]
   workflow_dispatch:
     inputs:
       dry_run:

@@ -7,6 +7,7 @@ PREFIX ?= /usr/local
 FONTS := fonts/* unused-fonts/*
 FONTDIR := $(PREFIX)/share/$(PROG)/fonts
 CC ?= cc
+PYTHON ?= python3
 CFLAGS += -DFONT_DIR=\"$(FONTDIR)\" -std=c99 -Wall
 DFLAGS = -g
 UNAME := $(shell sh -c 'uname -s 2>/dev/null')
@@ -21,7 +22,7 @@ endif
 default: $(SRC)
 	$(CC) $(CFLAGS) $(LDFLAGS) $(SRC) -o $(PROG)
 
-.PHONY: debug clean install test package
+.PHONY: debug clean install install-tdfx test test-classic test-tdfuture package
 
 install:
 	test -d $(PREFIX)/bin || mkdir -p $(PREFIX)/bin
@@ -37,8 +38,13 @@ debug: $(SRC)
 clean:
 	rm -rf $(PROG) $(PROG).dSYM
 
+test: test-classic test-tdfuture
+
+test-tdfuture: default
+	PYTHONDONTWRITEBYTECODE=1 $(PYTHON) -m unittest discover -s tests -v
+
 # Render sample strings with bundled fonts and compare with tests/golden/.
-test: default
+test-classic: default
 	sh tests/golden.sh ./$(PROG)
 
 # A binary package for this machine: bin/, share/tdfiglet/fonts/ and the
@@ -62,3 +68,8 @@ package: default
 		"COPYRIGHT-NOTICE is the notice from the top of tdfiglet.c. Keep it with copies you pass on." \
 		> $(PKGDIR)/$(PKGNAME)/INSTALL.txt
 	tar -C $(PKGDIR) -czf $(PKGDIR)/$(PKGNAME).tar.gz $(PKGNAME)
+
+install-tdfx:
+	install -d "$(DESTDIR)$(PREFIX)/bin" "$(DESTDIR)$(PREFIX)/lib/tdfiglet/tdfuture"
+	install -m 755 tdfx "$(DESTDIR)$(PREFIX)/bin/tdfx"
+	install -m 644 tdfuture/*.py "$(DESTDIR)$(PREFIX)/lib/tdfiglet/tdfuture/"

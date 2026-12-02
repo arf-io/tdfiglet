@@ -28,4 +28,4 @@ jobs:
       # and compares the bytes with tests/golden/. The same expected files are
       # used on both systems, so a difference in iconv or in the decoder fails.
       - name: Golden-output tests
-        run: make test
+        run: make test-classic

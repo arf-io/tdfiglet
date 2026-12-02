@@ -92,15 +92,37 @@ font's coverage before you commit to it.
 - [docs/TDFUTURE.md](docs/TDFUTURE.md) — draft specification for a successor
   format: Unicode, truecolour and alpha, embedded metadata and per-glyph
   provenance, kerning and stacking order, animation, and raster/video output.
-  Design only; nothing in it is implemented.
+  The implementation profile below describes the features available in this fork.
+
+## TDFuture companion and font conversion
+
+The optional `tdfx` companion implements a tested static TDFuture codec,
+classic TDF archival conversion/restoration, FIGlet import, optional baked
+TTF/OTF conversion, and ANSI/HTML/PNG rendering. It does not replace the C
+renderer or claim to implement the draft's animation/shader pipeline.
+
+```sh
+python3 tdfx --help
+make test
+python3 tdfx convert ./fonts/brndamgx.tdf --all --rle -o ./converted
+python3 tdfx render ./converted/0000.tdfx 'HELLO' --profile ansi-truecolor
+python3 tdfx restore ./converted/manifest.json -o ./restored.tdf
+cmp ./fonts/brndamgx.tdf ./restored.tdf
+```
+
+Python 3.10+ is required for the companion, not for the existing C program.
+Only PNG and TTF/OTF conversion need optional Pillow/fontTools dependencies.
+
+- [Usage, installation and safety](docs/TDFX.md)
+- [Implemented features, wire decisions and deferred work](docs/TDFUTURE-IMPLEMENTATION.md)
 
 ## Tests
 
-`make test` renders sample strings with bundled fonts (a colour font in ANSI, mIRC and ASCII output, a block and an outline sub-font, the sub-font list, descenders) and compares the bytes with the files in `tests/golden/`.
+`make test` renders sample strings with bundled fonts (a colour font in ANSI, mIRC and ASCII output, a block and an outline sub-font, the sub-font list, descenders) and compares the bytes with the files in `tests/golden/`. It also runs the TDFuture test suite with Python 3.10 or newer. Use `make test-classic` to run the C checks on their own.
 
 ## Releases
 
-Each push to `master` reads the version from `VERSION`, which continues upstream's numbering (the last upstream tag is 0.5) with an `-arf.N` suffix for this fork. If the tag `v<version>` does not exist yet, the release workflow runs the tests, builds binary archives for Linux and macOS with the fonts, tags the commit and publishes a release with a source archive and SHA-256 files; raise `VERSION` to cut the next one.
+Each push to `main` reads the version from `VERSION`, which continues upstream's numbering (the last upstream tag is 0.5) with an `-arf.N` suffix for this fork. If the tag `v<version>` does not exist yet, the release workflow runs the tests, builds binary archives for Linux and macOS with the fonts, tags the commit and publishes a release with a source archive and SHA-256 files; raise `VERSION` to cut the next one.
 
 ## License
 
